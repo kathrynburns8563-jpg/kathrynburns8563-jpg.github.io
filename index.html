@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑暗无敌暴龙兽 | 个人博客</title>
+<style>
+/* =========================== Reset & Variables =========================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#0a0a0f;
+  --surface:rgba(255,255,255,.03);
+  --surface2:rgba(255,255,255,.06);
+  --text:#f0f0f5;
+  --text2:#a0a0b8;
+  --text3:#606078;
+  --border:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.04);
+  --glass-border:rgba(255,255,255,.1);
+  --accent1:#a855f7;
+  --accent2:#6366f1;
+  --accent3:#06b6d4;
+  --glow1:rgba(168,85,247,.3);
+  --glow2:rgba(99,102,241,.3);
+  --glow3:rgba(6,182,212,.25);
+  --radius:16px;
+  --radius-sm:10px;
+  --max-w:900px;
+}
+body{
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  background:var(--bg); color:var(--text);
+  line-height:1.7; overflow-x:hidden;
+}
+
+/* =========================== Animated BG =========================== */
+.bg-glow{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+}
+.bg-glow .orb{
+  position:absolute; border-radius:50%; filter:blur(120px); opacity:.35;
+  animation:orbFloat 20s ease-in-out infinite;
+}
+.bg-glow .orb:nth-child(1){
+  width:600px;height:600px;background:var(--accent1);
+  top:-200px;left:-100px; animation-delay:0s;
+}
+.bg-glow .orb:nth-child(2){
+  width:500px;height:500px;background:var(--accent2);
+  bottom:-150px;right:-100px; animation-delay:-7s;
+}
+.bg-glow .orb:nth-child(3){
+  width:400px;height:400px;background:var(--accent3);
+  top:50%;left:50%; animation-delay:-14s; opacity:.2;
+}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(80px,-60px) scale(1.1)}
+  50%{transform:translate(-40px,80px) scale(.9)}
+  75%{transform:translate(-60px,-40px) scale(1.05)}
+}
+
+/* =========================== Layout =========================== */
+.wrap{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+/* =========================== Nav =========================== */
+.nav{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  background:rgba(10,10,15,.7);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.nav-inner{
+  max-width:var(--max-w);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.nav-logo{
+  font-size:20px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;
+  padding:6px 14px;border-radius:20px;
+  transition:all .25s;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface2)}
+
+/* Mobile nav */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* =========================== Sections =========================== */
+.section{padding:80px 0}
+.sec-label{
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:3px;
+  color:var(--accent1);margin-bottom:12px;
+}
+.sec-title{
+  font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.2;
+  margin-bottom:20px;
+}
+.sec-desc{color:var(--text2);font-size:16px;max-width:600px;margin-bottom:40px}
+
+/* =========================== Hero =========================== */
+.hero{padding:100px 0 60px;text-align:center}
+.hero-avatar{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent1),var(--accent3));
+  padding:3px;margin:0 auto 24px;
+}
+.hero-avatar img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  background:var(--bg);display:block;
+}
+/* fallback: initials if no image */
+.hero-avatar .fallback{
+  width:100%;height:100%;border-radius:50%;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;font-weight:800;color:#fff;
+}
+.hero-name{
+  font-size:clamp(36px,7vw,64px);font-weight:900;letter-spacing:-2px;
+  background:linear-gradient(135deg,var(--accent1) 0%,var(--accent3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.1;margin-bottom:16px;
+}
+.hero-tagline{font-size:18px;color:var(--text2);max-width:500px;margin:0 auto 32px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:12px 28px;border-radius:50px;font-size:15px;font-weight:600;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all .3s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  color:#fff;box-shadow:0 4px 20px var(--glow1);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow1)}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(10px);
+}
+.btn-outline:hover{background:var(--surface);border-color:var(--accent1)}
+
+/* =========================== Card (glass) =========================== */
+.card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:28px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:all .35s;
+}
+.card:hover{
+  background:var(--surface2);
+  border-color:rgba(255,255,255,.15);
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+/* =========================== Blog Grid =========================== */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.blog-card{padding:24px;cursor:pointer}
+.blog-card .date{font-size:12px;color:var(--text3);margin-bottom:8px}
+.blog-card .tag{
+  display:inline-block;font-size:11px;font-weight:600;
+  padding:2px 10px;border-radius:20px;
+  background:rgba(168,85,247,.15);color:var(--accent1);
+  margin-bottom:10px;
+}
+.blog-card h3{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.4}
+.blog-card p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* =========================== About =========================== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card{text-align:center}
+.about-card .icon{font-size:32px;margin-bottom:12px}
+.about-card h4{font-size:16px;margin-bottom:6px}
+.about-card p{font-size:13px;color:var(--text2)}
+
+/* =========================== Villain Posters =========================== */
+.poster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.poster{
+  position:relative;aspect-ratio:2/3;border-radius:12px;
+  overflow:hidden;cursor:pointer;
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0;box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.poster:hover{transform:translateY(-10px);box-shadow:0 24px 48px rgba(0,0,0,.6)}
+.poster::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.3) 40%,rgba(0,0,0,.05) 100%);
+  z-index:1;transition:all .3s;
+}
+.poster:hover::before{background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,0) 100%)}
+.poster-bg{position:absolute;inset:0}
+.poster-content{position:relative;z-index:2;padding:20px 16px;transition:transform .3s}
+.poster:hover .poster-content{transform:translateY(-4px)}
+.poster-number{
+  font-size:64px;font-weight:900;line-height:1;opacity:.15;color:#fff;
+  position:absolute;top:8px;right:12px;z-index:2;transition:all .3s;
+}
+.poster:hover .poster-number{opacity:.25;transform:scale(1.1)}
+.poster-badge{
+  display:inline-block;font-size:9px;font-weight:800;letter-spacing:3px;
+  padding:4px 10px;border-radius:3px;margin-bottom:10px;
+}
+.poster-title{
+  font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;line-height:1.2;margin-bottom:4px;
+}
+.poster-sub{font-size:11px;color:rgba(255,255,255,.65);letter-spacing:1px;text-transform:uppercase}
+.poster-creds{font-size:9px;color:rgba(255,255,255,.4);margin-top:10px;letter-spacing:.5px;line-height:1.5}
+.poster-line{width:40px;height:2px;margin:8px 0;border-radius:1px;transition:width .3s}
+.poster:hover .poster-line{width:60px}
+
+/* Poster 1: 暴龙兽 - fire & brimstone */
+.p1 .poster-bg{background:linear-gradient(160deg,#1a0000 0%,#3b0a0a 30%,#8b1a1a 60%,#e85d04 100%)}
+.p1 .poster-bg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,120,20,.35),transparent 60%),
+             radial-gradient(circle at 20% 80%,rgba(255,60,10,.3),transparent 40%),
+             radial-gradient(circle at 80% 70%,rgba(255,200,50,.2),transparent 35%);
+}
+.p1 .poster-badge{background:#dc2626;color:#fff}
+.p1 .poster-line{background:#f97316}
+
+/* Poster 2: 虚空 - cosmic purple */
+.p2 .poster-bg{background:linear-gradient(160deg,#0a001a 0%,#1a0a3e 30%,#4c1d95 60%,#7c3aed 100%)}
+.p2 .poster-bg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 60% 20%,rgba(168,85,247,.4),transparent 55%),
+             radial-gradient(circle at 30% 60%,rgba(99,102,241,.3),transparent 40%),
+             radial-gradient(circle at 70% 50%,rgba(6,182,212,.2),transparent 35%);
+}
+.p2 .poster-badge{background:#7c3aed;color:#fff}
+.p2 .poster-line{background:#a78bfa}
+
+/* Poster 3: 末日 - toxic green */
+.p3 .poster-bg{background:linear-gradient(160deg,#001a00 0%,#064e06 30%,#15803d 50%,#22c55e 100%)}
+.p3 .poster-bg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 30%,rgba(34,197,94,.35),transparent 55%),
+             radial-gradient(circle at 70% 70%,rgba(16,185,129,.3),transparent 40%),
+             radial-gradient(circle at 50% 50%,rgba(250,204,21,.15),transparent 45%);
+}
+.p3 .poster-badge{background:#16a34a;color:#fff}
+.p3 .poster-line{background:#4ade80}
+
+/* Poster 4: 暗影 - ice blue */
+.p4 .poster-bg{background:linear-gradient(160deg,#000510 0%,#051030 30%,#0c2461 60%,#1e40af 100%)}
+.p4 .poster-bg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 40% 25%,rgba(59,130,246,.3),transparent 55%),
+             radial-gradient(circle at 60% 70%,rgba(6,182,212,.25),transparent 40%),
+             radial-gradient(circle at 25% 55%,rgba(255,255,255,.1),transparent 40%);
+}
+.p4 .poster-badge{background:#2563eb;color:#fff}
+.p4 .poster-line{background:#60a5fa}
+
+@media(max-width:900px){.poster-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.poster-grid{grid-template-columns:1fr;max-width:260px;margin:0 auto}}
+
+/* =========================== Social / Contact =========================== */
+.social-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.social-link{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:50px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;font-size:14px;font-weight:500;
+  transition:all .3s;
+}
+.social-link:hover{background:var(--surface2);border-color:var(--accent1);transform:translateY(-2px)}
+
+/* =========================== Footer =========================== */
+.footer{
+  text-align:center;padding:40px 0;border-top:1px solid var(--border);
+  color:var(--text3);font-size:13px;
+}
+
+/* =========================== Timeline for blog archive =========================== */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:0;bottom:0;
+  width:2px;background:var(--border);border-radius:1px;
+}
+.timeline-item{position:relative;margin-bottom:28px}
+.timeline-item::before{
+  content:'';position:absolute;left:-24px;top:6px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent1);box-shadow:0 0 12px var(--glow1);
+}
+.timeline-item .date{font-size:12px;color:var(--text3);margin-bottom:4px}
+.timeline-item h4{font-size:16px;font-weight:600}
+.timeline-item p{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* =========================== Responsive =========================== */
+@media(max-width:640px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:56px;left:0;right:0;
+    background:rgba(10,10,15,.95);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);padding:12px}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .hero{padding:60px 0 40px}
+  .section{padding:50px 0}
+}
+
+@media(min-width:641px){
+  .nav-links{display:flex!important}
+}
+
+/* =========================== Animations =========================== */
+.fade-in{animation:fadeIn .8s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.delay-1{animation-delay:.1s}
+.delay-2{animation-delay:.2s}
+.delay-3{animation-delay:.3s}
+.delay-4{animation-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-glow">
+  <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">黑</a>
+    <button class="hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">首页</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#blog">博客</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <section class="hero fade-in" id="home">
+    <div class="hero-avatar">
+      <div class="fallback">黑</div>
+    </div>
+    <h1 class="hero-name delay-1">黑暗无敌暴龙兽</h1>
+    <p class="hero-tagline delay-2">
+      目标是毁灭世界 🌍💥<br>目前进度：0.001%，招募爪牙中
+    </p>
+    <div class="hero-btns delay-3">
+      <a href="#blog" class="btn btn-primary">📝 阅读博客</a>
+      <a href="#contact" class="btn btn-outline">💬 联系我</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section fade-in" id="about">
+    <div class="sec-label">About</div>
+    <h2 class="sec-title">关于我</h2>
+    <p class="sec-desc">
+      黑暗无敌暴龙兽，终极反派预备役。白天潜伏于人类社会观察学习，夜晚密谋世界征服计划。这个博客记录我的邪恶蓝图、毁灭进度，以及偶尔的摸鱼日常。
+    </p>
+    <div class="about-grid">
+      <div class="card about-card">
+        <div class="icon">💀</div>
+        <h4>毁灭计划</h4>
+        <p>制定周详的世界毁灭方案，反复推演确保万无一失</p>
+      </div>
+      <div class="card about-card">
+        <div class="icon">🧪</div>
+        <h4>邪恶科研</h4>
+        <p>研究末日武器、AI 统治、天气控制器等前沿课题</p>
+      </div>
+      <div class="card about-card">
+        <div class="icon">🦹</div>
+        <h4>爪牙招募</h4>
+        <p>寻找志同道合的邪恶伙伴，共建反派帝国</p>
+      </div>
+      <div class="card about-card">
+        <div class="icon">🍜</div>
+        <h4>摸鱼日常</h4>
+        <p>毁灭世界也要劳逸结合，分享吃饭睡觉打游戏的心得</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="section fade-in" id="blog">
+    <div class="sec-label">Blog</div>
+    <h2 class="sec-title">最新文章</h2>
+    <p class="sec-desc">记录毁灭世界的每一步进展，以及反派生活的点点滴滴。</p>
+
+    <div class="blog-grid">
+      <div class="card blog-card">
+        <div class="date">2026-06-15</div>
+        <span class="tag">邪恶计划</span>
+        <h3>毁灭世界的 7 种可行方案对比分析</h3>
+        <p>从天降陨石到AI觉醒，哪种灭世方案性价比最高？一文讲透。</p>
+      </div>
+      <div class="card blog-card">
+        <div class="date">2026-06-08</div>
+        <span class="tag">爪牙管理</span>
+        <h3>如何打造一支忠诚的反派团队</h3>
+        <p>招人难，招坏人更难。分享我的反派团队搭建血泪史。</p>
+      </div>
+      <div class="card blog-card">
+        <div class="date">2026-05-28</div>
+        <span class="tag">装备评测</span>
+        <h3>2026 年十大末日武器横评</h3>
+        <p>激光炮、量子炸弹、气象控制器——哪个才是反派的终极选择？</p>
+      </div>
+      <div class="card blog-card">
+        <div class="date">2026-05-20</div>
+        <span class="tag">日常</span>
+        <h3>反派的一天：从起床到试图毁灭世界</h3>
+        <p>揭秘黑暗无敌暴龙兽的真实日常，可能和你想象的不太一样。</p>
+      </div>
+    </div>
+
+    <!-- Archive Timeline -->
+    <h3 style="margin-top:56px;font-size:20px;font-weight:700;margin-bottom:24px">📚 文章归档</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="date">2026-05-10</div>
+        <h4>如何建立隐秘的反派基地（穷鬼版）</h4>
+        <p>预算有限怎么办？租地下室、改装集装箱、众筹邪恶巢穴。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="date">2026-04-22</div>
+        <h4>读《反派修养：从入门到入狱》有感</h4>
+        <p>经典反派教材重读，这次我悟出了不一样的道理。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="date">2026-04-05</div>
+        <h4>为什么每个反派都应该写博客</h4>
+        <p>信息时代，不会营销的反派不是好反派。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="date">2026-03-18</div>
+        <h4>我的第一个邪恶项目：从构思到差点被抓</h4>
+        <p>一次失败的灭世尝试，以及我从中学到的宝贵教训。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Villain Posters -->
+  <section class="section fade-in" id="posters">
+    <div class="sec-label">Rogue Gallery</div>
+    <h2 class="sec-title">反派 Boss 海报</h2>
+    <p class="sec-desc">毁灭世界的梦幻阵容——每一张都可以裱起来挂反派基地墙上。</p>
+
+    <div class="poster-grid">
+      <!-- Poster 1: 暴龙兽 -->
+      <div class="poster p1">
+        <div class="poster-bg"></div>
+        <div class="poster-number">01</div>
+        <div class="poster-content">
+          <span class="poster-badge">SSR</span>
+          <h3 class="poster-title">黑暗暴龙兽</h3>
+          <p class="poster-sub">TYRANNO DARKLORD</p>
+          <div class="poster-line"></div>
+          <p class="poster-creds">黑暗火焰的主宰者 · 恐龙军团总指挥<br>能力：毁天灭地 · 喷火 · 恐吓</p>
+        </div>
+      </div>
+
+      <!-- Poster 2: 虚空 -->
+      <div class="poster p2">
+        <div class="poster-bg"></div>
+        <div class="poster-number">02</div>
+        <div class="poster-content">
+          <span class="poster-badge">SSR</span>
+          <h3 class="poster-title">虚空领主</h3>
+          <p class="poster-sub">VOID OVERLORD</p>
+          <div class="poster-line"></div>
+          <p class="poster-creds">次元裂缝的掌控者 · 星际黑暗联盟盟主<br>能力：空间扭曲 · 心灵控制 · 永生</p>
+        </div>
+      </div>
+
+      <!-- Poster 3: 末日 -->
+      <div class="poster p3">
+        <div class="poster-bg"></div>
+        <div class="poster-number">03</div>
+        <div class="poster-content">
+          <span class="poster-badge" style="background:#f59e0b">限定</span>
+          <h3 class="poster-title">末日使者</h3>
+          <p class="poster-sub">DOOMBRINGER</p>
+          <div class="poster-line"></div>
+          <p class="poster-creds">天启四骑士之首 · 审判日执行官<br>能力：召唤陨石 · 瘟疫 · 终极审判</p>
+        </div>
+      </div>
+
+      <!-- Poster 4: 暗影 -->
+      <div class="poster p4">
+        <div class="poster-bg"></div>
+        <div class="poster-number">04</div>
+        <div class="poster-content">
+          <span class="poster-badge">SR</span>
+          <h3 class="poster-title">暗影帝王</h3>
+          <p class="poster-sub">SHADOW EMPEROR</p>
+          <div class="poster-line"></div>
+          <p class="poster-creds">影子议会的幕后操纵者 · 情报网之主<br>能力：隐身 · 操控人心 · 暗杀</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section fade-in" id="contact">
+    <div class="sec-label">Contact</div>
+    <h2 class="sec-title">联系我</h2>
+    <p class="sec-desc">想加入反派联盟？有毁灭世界的好点子？欢迎联系 🤝（英雄勿扰）</p>
+
+    <div class="social-links">
+      <a href="#" class="social-link">📧 Email</a>
+      <a href="#" class="social-link">🐙 GitHub</a>
+      <a href="#" class="social-link">🐦 Twitter/X</a>
+      <a href="#" class="social-link">💬 微信</a>
+      <a href="#" class="social-link">📱 公众号</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 黑暗无敌暴龙兽. Built with ❤️.</p>
+  </footer>
+
+</div>
+
+<script>
+// Mobile menu toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks   = document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>{
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+// Close menu on link click
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  hamburger.classList.remove('open');
+  navLinks.classList.remove('open');
+}));
+
+// Scroll fade-in
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('fade-in')})
+},{threshold:0.15});
+document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+
+// Smooth nav shadow
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll',()=>{
+  nav.style.boxShadow = window.scrollY>10?'0 4px 30px rgba(0,0,0,.3)':'none';
+});
+</script>
+</body>
+</html>
